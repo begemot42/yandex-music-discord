@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Яндекс Музыка в Discord",
+  "description": "Передаёт текущий трек из веб-плеера в локальный скрипт Discord.",
+  "version": "1.2.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAoqmAOAXruJEjAGmAACBjTQrILdcKvi5jYK30eXpJvGUX3DuuUSFrkF4QLzIyRMMPqZ3Wi1t6RIAJ780VkTXMflFfu3j7aTXkcmNpaSH324w0G+PAAcLcy1I2pYdihN8W57RO8TUqia7eNEqHfJA8Adegz1vsQRkj8f3FTIpw7xJtCcuPwhB5PoMgPJ559Me94s+Xx9Q0L5NY5bqkAw947i/lKJNGzNbg3TVMvm7M0u3tZmVCQT8KdzP8QeXIfw84Ino1wSyGZd2+vRMtz/AdcGO8Ak05/3mOBlmUyUmn5mbFF1LPPgKCVjEom1ZALdownINKgnPEGrPTOJm0AselZQIDAQAB",
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://music.yandex.ru/*"],
+      "js": ["player.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://music.yandex.ru/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://discord.com/channels/*",
+        "https://discord.com/app",
+        "https://discord.com/app/*"
+      ],
+      "js": ["discord.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
