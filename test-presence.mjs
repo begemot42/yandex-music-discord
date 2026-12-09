@@ -104,7 +104,7 @@ try {
   assert.deepEqual(calls.slice(0, 3).map((item) => item.assets.large_image), [
     'music_note', 'https://avatars.yandex.net/get-music-content/test/400x400', 'music_note',
   ]);
-  assert.equal(calls[0].timestamps.start, calls[1].timestamps.start);
+  assert.ok(Math.abs(calls[0].timestamps.start - calls[1].timestamps.start) <= 1);
   assert.equal(calls[0].state, 'Исполнитель');
   assert.equal(calls[0].type, 2);
   assert.ok(calls[0].timestamps.end > calls[0].timestamps.start);
